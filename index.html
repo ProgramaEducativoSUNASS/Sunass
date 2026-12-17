@@ -1056,8 +1056,8 @@ function renderFED(sch){
         <div class="rv">${num(ina.length)}</div><div class="rvl">II.EE. con cloro inadecuado</div>${pl(pobIna)}</div>
       <div class="rblock rgood"><div class="rt"><span class="sw" style="background:${ACC}"></span>II.EE. con cloro adecuado</div><div class="rp">estado actual · a la fecha</div>
         <div class="rv" style="color:var(--accent)">${num(ade.length)}</div><div class="rvl">II.EE. con cloro adecuado</div>${pl(pobAde)}</div>`;
-    { const _dfReal=schGeo.filter(i=>dfRaw(i)!=null); if(_dfReal.length){ const _dfIna=_dfReal.filter(i=>dfRaw(i)<0.5); const _pobDF=_dfIna.reduce((s2,i)=>s2+(cPobFed(i)||0),0);
-      $('redu').insertAdjacentHTML('beforeend', `<div class="rblock"><div class="rt"><span class="sw" style="background:${DX}"></span>Diagnóstico final · cloro inadecuado</div><div class="rp">medición de cierre · ${num(_dfReal.length)} II.EE. con DF</div><div class="rv">${num(_dfIna.length)}</div><div class="rvl">II.EE. con cloro inadecuado</div>${pl(_pobDF)}</div>`); } }
+    { const _dfReal=schGeo.filter(i=>dfRaw(i)!=null); if(_dfReal.length){ const _dfIna=schGeo.filter(i=>dfDisp(i)!=null&&dfDisp(i)<0.5); const _pobDF=_dfIna.reduce((s2,i)=>s2+(cPobFed(i)||0),0);
+      $('redu').insertAdjacentHTML('beforeend', `<div class="rblock"><div class="rt"><span class="sw" style="background:${DX}"></span>Diagnóstico final · cloro inadecuado</div><div class="rp">estado de cierre · último monitoreo + ${num(_dfReal.length)} DF reales</div><div class="rv">${num(_dfIna.length)}</div><div class="rvl">II.EE. con cloro inadecuado</div>${pl(_pobDF)}</div>`); } }
   } else { $('reduCard').style.display='none'; }
 
   // gráfico (solo si hay monitoreo)
@@ -1172,8 +1172,8 @@ function renderPECAS(sch){
       <div class="rv">${num(dxi.length)}</div><div class="rvl">II.EE. con cloro inadecuado</div><div class="rpob">Población afectada: <b>${num(dxp)}</b> estudiantes</div></div>
     <div class="rblock"><div class="rt"><span class="sw" style="background:${DX}"></span>Monitoreo · cloro inadecuado <span style="color:var(--muted);font-weight:500">(${D.monrng||'May - Set'})</span></div><div class="rp">${estadoLbl}</div>
       <div class="rv">${num(moni.length)}</div><div class="rvl">II.EE. con cloro inadecuado</div><div class="rpob">Población afectada: <b>${num(monp)}</b> estudiantes</div></div>
-    ${D.hasDF?`<div class="rblock"><div class="rt"><span class="sw" style="background:${DX}"></span>Diagnóstico final · cloro inadecuado <span style="color:var(--muted);font-weight:500">(${D.df_meses||''})</span></div><div class="rp">medición de cierre · ${num(sch.filter(i=>dfRaw(i)!=null).length)} II.EE. con DF</div>
-      <div class="rv">${num(sch.filter(i=>dfRaw(i)!=null&&dfRaw(i)<0.5).length)}</div><div class="rvl">II.EE. con cloro inadecuado</div><div class="rpob">Población afectada: <b>${num(sch.filter(i=>dfRaw(i)!=null&&dfRaw(i)<0.5).reduce((a,i)=>a+(pobEst(i)||0),0))}</b> estudiantes</div></div>`:''}
+    ${D.hasDF?`<div class="rblock"><div class="rt"><span class="sw" style="background:${DX}"></span>Diagnóstico final · cloro inadecuado <span style="color:var(--muted);font-weight:500">(${D.df_meses||''})</span></div><div class="rp">estado de cierre · último monitoreo + ${num(sch.filter(i=>dfRaw(i)!=null).length)} DF reales</div>
+      <div class="rv">${num(sch.filter(i=>dfDisp(i)!=null&&dfDisp(i)<0.5).length)}</div><div class="rvl">II.EE. con cloro inadecuado</div><div class="rpob">Población afectada: <b>${num(sch.filter(i=>dfDisp(i)!=null&&dfDisp(i)<0.5).reduce((a,i)=>a+(pobEst(i)||0),0))}</b> estudiantes</div></div>`:''}
     <div class="rblock rgood"><div class="rt"><span class="sw" style="background:${ACC}"></span>II.EE. con cloro adecuado</div><div class="rp">resultado de la intervención · a la fecha</div>
       <div class="rv" style="color:var(--accent)">${num(mej+man)}</div><div class="rvl">II.EE. con cloro adecuado</div><div class="rpob">Población beneficiada: <b>${num(pobG)}</b> estudiantes</div></div>`;
   // gráfico PECAS (DI + meses desde chartMonthStart)
